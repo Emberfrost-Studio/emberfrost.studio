@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gear &amp; Stats · Emberfrost</title>
+  <meta name="description" content="Emberfrost stat curves, item modifiers and their tiers.">
+  <meta name="theme-color" content="#120e0b">
+  <link rel="icon" href="assets/img/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Emberfrost: Gear &amp; Stats">
+  <meta property="og:description" content="Stat curves, item modifiers and their tiers.">
+  <meta property="og:image" content="https://emberfrost.studio/assets/img/hero.jpg">
+  <meta property="og:url" content="https://emberfrost.studio/gear.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gear.css">
+  <script src="gear.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav__brand" href="index.html" aria-label="Emberfrost home"><img src="assets/img/logo.webp" alt="Emberfrost" width="140" height="28"></a>
+    <a class="nav__link" href="gear.html" aria-current="page">Gear<span class="nav__more"> &amp; Stats</span></a>
+    <a class="btn btn--sm nav__access" href="https://discord.gg/MsHTZRrxbF" rel="noopener">Request Alpha Access</a>
+    <a class="btn btn--gold btn--sm" href="index.html#download">Play the Alpha</a>
+  </header>
+
+  <main id="main" class="gear">
+    <section class="gear-hero">
+      <h1 class="gear-hero__title">Gear &amp; Stats</h1>
+      <p class="gear-hero__note">Development build <span data-bind="version">&#8212;</span>. Gear is not in matches yet; numbers will change.</p>
+      <div class="tabs" role="tablist" aria-label="Gear and stats">
+        <a class="tab" role="tab" id="tab-stats" href="#stats" aria-controls="stats" aria-selected="true">Stats</a>
+        <a class="tab" role="tab" id="tab-modifiers" href="#modifiers" aria-controls="modifiers" aria-selected="false" tabindex="-1">Modifiers</a>
+        <a class="tab" role="tab" id="tab-sims" href="#sims" aria-controls="sims" aria-selected="false" tabindex="-1">Sims</a>
+      </div>
+    </section>
+
+    <p class="gear-error" hidden>The gear data didn't load. Refresh the page to try again.</p>
+
+    <!-- Stats -->
+    <section class="panel" id="stats" role="tabpanel" aria-labelledby="tab-stats">
+      <div class="card frame" id="curve-card">
+        <h2 class="card__title">Defense curve</h2>
+        <p class="card__sub">Armor and every resistance are ratings. <b data-ex-rating="cap">&#8212;</b> = <b data-ex="cap">&#8212;</b> less
+          damage (cap). Below 0: 1% more damage per point.</p>
+        <div class="chart chart--big" id="curve-chart" tabindex="0" role="img"
+          aria-label="The defense curve: damage taken drops steeply for the first hundred rating points, then flattens, reaching 90% less at a rating of 500. Below zero, each point is 1% more damage."></div>
+        <div class="scroll"><table class="gtable gtable--curve" id="curve-table"><tbody></tbody></table></div>
+        <ul class="facts">
+          <li>Physical and Magic Reduction count first, at face value.</li>
+          <li>Magic Resistance + an element's resistance = one rating against that element.</li>
+        </ul>
+      </div>
+
+      <ul class="legend">
+        <li><span class="key key--dot"></span>Base</li>
+      </ul>
+      <div id="stat-groups"></div>
+    </section>
+
+    <!-- Modifiers -->
+    <section class="panel" id="modifiers" role="tabpanel" aria-labelledby="tab-modifiers" hidden>
+      <div class="duo">
+        <div class="card frame" id="layouts-card">
+          <h2 class="card__title">Modifiers by rarity</h2>
+          <table class="gtable gtable--plain" id="layouts-table">
+            <thead><tr><th scope="col">Rarity</th><th scope="col">Max Modifiers</th><th scope="col">Generates With</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="card__foot">Prefixes: offense and utility. Suffixes: defense. Every base also has one implicit. Rings and amulets:
+            Magic and up; their first prefix and suffix are class stats (coming later).</p>
+        </div>
+        <div class="card frame" id="tiers-card">
+          <h2 class="card__title">Tier odds</h2>
+          <p class="card__sub">Tier 1 is the best. Flat regen has 3 tiers, each two of these combined.</p>
+          <p class="tier-label">Magic, Rare and Epic</p>
+          <div class="segbar" id="tier-bar" role="img" aria-label="Tier odds, tier 6 to tier 1"></div>
+          <ul class="legend" id="tier-legend"></ul>
+          <p class="tier-label">Legendary</p>
+          <div class="segbar" id="tier-bar-leg" role="img" aria-label="Legendary tier odds, tier 6 to tier 1"></div>
+          <ul class="legend" id="tier-legend-leg"></ul>
+        </div>
+      </div>
+
+      <div class="filters">
+        <label class="field">Items
+          <select class="select" id="item-select"></select>
+        </label>
+        <p class="takeaway" aria-live="polite"><b data-mods="prefix">&#8212;</b> prefixes, <b data-mods="suffix">&#8212;</b> suffixes.</p>
+      </div>
+
+      <div class="card frame card--table">
+        <h2 class="card__title">Prefixes</h2>
+        <div class="scroll"><table class="gtable gtable--mods" id="mods-prefix"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card frame card--table">
+        <h2 class="card__title">Suffixes</h2>
+        <div class="scroll"><table class="gtable gtable--mods" id="mods-suffix"><thead></thead><tbody></tbody></table></div>
+      </div>
+      <p class="fine">Chance: odds of each roll. For now every modifier can roll on every item. No modifier rolls twice on one item.</p>
+    </section>
+
+    <!-- Sims -->
+    <section class="panel" id="sims" role="tabpanel" aria-labelledby="tab-sims" hidden>
+      <div class="filters">
+        <label class="field">Damage
+          <select class="select" id="type-select">
+            <option value="physical">Physical</option>
+            <option value="magic">Magic (one element)</option>
+          </select>
+        </label>
+        <p class="takeaway" aria-live="polite">Typical Epic set <b data-take="typical">&#8212;</b> &middot; best of 100 drops
+          <b data-take="k100">&#8212;</b> &middot; perfect <b data-take="perfect">&#8212;</b></p>
+      </div>
+
+      <div class="card frame" id="chase-card">
+        <h2 class="card__title">Best of N Epic drops per slot</h2>
+        <p class="card__sub">Less damage taken, median of <span data-bind="trials">&#8212;</span> runs. Grey: the other damage type.</p>
+        <div class="chart chart--mid" id="chase-chart" tabindex="0" role="img"
+          aria-label="Damage blocked against Epic drops kept per slot: it climbs from about a third with one drop to the 90% cap with perfect rolls."></div>
+        <ol class="readout" id="chase-readout" aria-label="Damage blocked, by drops kept per slot"></ol>
+      </div>
+
+      <div class="card frame" id="random-card">
+        <h2 class="card__title">Random full sets</h2>
+        <p class="card__sub"><span data-bind="sets">&#8212;</span> sets a row. Bar: middle 80%. Dot: median. Tick: top 1%.</p>
+        <div class="chart chart--range" id="random-chart" role="img"
+          aria-label="Damage blocked by random full sets, by rarity and armor type. The table below has every number."></div>
+        <details class="more">
+          <summary>Table</summary>
+          <div class="scroll">
+            <table class="gtable" id="random-table">
+              <thead><tr><th scope="col">Rarity</th><th scope="col">Armor</th><th scope="col">Hands</th><th scope="col" class="r">Median</th>
+                <th scope="col" class="r">Middle 80%</th><th scope="col" class="r">Top 1%</th><th scope="col" class="r">Best</th>
+                <th scope="col" class="r">Reach 50%</th><th scope="col" class="r">Reach 75%</th><th scope="col" class="r">Reach cap</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+      <p class="fine">Gear only, rolled with the game's item tables (updated <span data-bind="updated">&#8212;</span>). A set: head, chest,
+        legs, hands, feet, two rings, an amulet, and a one-handed weapon with a shield, a two-handed weapon, or the Spellbook.
+        Perfect: Legendary items with every roll at its best.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__links">
+      <a href="https://discord.gg/pT3fYn2jDq" aria-label="Discord"><img src="assets/brand/Discord-Symbol-White.svg" alt="" width="26" height="20"></a>
+      <a href="https://www.youtube.com/@EmberFrostGame" aria-label="YouTube"><img src="assets/brand/yt_icon_white_digital.png" alt="" width="26" height="22"></a>
+      <a href="https://www.twitch.tv/directory/category/emberfrost" aria-label="Twitch"><img src="assets/brand/glitch_flat_white.svg" alt="" width="20" height="23"></a>
+    </div>
+    <p class="footer__nav"><a href="index.html">Home</a> &middot; <a href="gear.html">Gear &amp; Stats</a></p>
+    <p>&copy; 2026 Emberfrost Studio. Discord, YouTube and Twitch logos are trademarks of their owners.</p>
+  </footer>
+</body>
+</html>

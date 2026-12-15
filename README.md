@@ -2,7 +2,11 @@
 
 The studio website for Emberfrost. Plain HTML and CSS, served by GitHub Pages from `main` (root). No build step.
 
-- `index.html`, `styles.css`: the one page. Colours are the game's UI tokens (`EmberfrostTheme.uss`).
+- `index.html`, `styles.css`: the home page. Colours are the game's UI tokens (`EmberfrostTheme.uss`).
+- `gear.html`, `gear.css`, `gear.js`: Gear & Stats (tabs Stats, Modifiers, Sims). Its numbers, `assets/data/gear.json`, come from
+  the game repo's `WorkingFiles/Scripts/Items/sim_gear.py` (about 2.5 min): rerun it after an item table changes (`--no-sims`: only
+  the stat ranges and modifier tables, in a second; the Sims tab keeps the last full run's numbers and date). The words are in
+  `gear.html` and `gear.js`.
 - `assets/img`: logo, main menu background (hero), class card art, favicon.
 - `assets/brand`: the official Discord, YouTube and Twitch icons, unmodified, from their brand kits
   (discord.com/branding, brand.youtube, brand.twitch.com).
