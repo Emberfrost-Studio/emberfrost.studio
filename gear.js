@@ -21,7 +21,7 @@
   const $ = (q, r = document) => r.querySelector(q);
   const $$ = (q, r = document) => Array.from(r.querySelectorAll(q));
   const draws = new Map();   // chart box -> its draw, run again when the box changes width
-  const state = { type: 'physical', item: 'x1' };   // item: a slot size group (gear.json items)
+  const state = { type: 'physical', item: 'x1' };   // item: how big its rolls are (gear.json items)
   let D = null;              // gear.json
 
   // ---- DOM and SVG helpers ----------------------------------------------------------------------------------------------
@@ -512,7 +512,7 @@
   }
 
   // ---- Every item ----------------------------------------------------------------------------------------------------------
-  const SLOTS = [['Weapons', ['Melee weapon', 'Shield', 'Spellbook']], ['Head', ['Head']], ['Chest', ['Chest']], ['Legs', ['Legs']],
+  const SLOTS = [['Weapons', ['One-handed weapon', 'Two-handed weapon', 'Shield', 'Spellbook']], ['Head', ['Head']], ['Chest', ['Chest']], ['Legs', ['Legs']],
     ['Hands', ['Hands']], ['Feet', ['Feet']], ['Rings', ['Ring']], ['Amulets', ['Amulet']]];
   function buildItems() {
     const host = $('#item-groups');
