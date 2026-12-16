@@ -135,6 +135,27 @@
 .stat-card--wide { grid-column: span 2; }
 .stat-card__fine { margin: .55rem 0 0; color: var(--color-text-muted); font-size: .8rem; }
 
+/* Items */
+.fine.items-note { margin: 0 0 1.25rem; }
+.count { color: var(--color-text-muted); font: 500 1rem/1 var(--sans); }
+.gtable--items { min-width: 900px; table-layout: fixed; }
+.gtable--items th, .gtable--items td { vertical-align: middle; }
+.gtable--items thead th:first-child { width: 78px; }
+.gtable--items thead th:nth-child(2) { width: 215px; }
+.gtable--items thead th:nth-child(3) { width: 95px; }
+.gtable--items thead th.r { width: 88px; }
+.gtable--items tbody th { color: var(--color-text); font-weight: 600; }
+.gtable--jewelry { min-width: 0; }
+.gtable--jewelry thead th:nth-child(3) { width: auto; }
+.gtable--items .item-icon { padding: .35rem 0 .35rem .35rem; }
+.item-icon img { width: 64px; height: 64px; object-fit: contain; }
+.item-sub { display: block; color: var(--color-text-muted); font-size: .76rem; font-weight: 500; }
+.item-implicit { color: #8fb0ff; }
+.armor-cloth { color: #c9b7e8; }
+.armor-leather { color: #d49a62; }
+.armor-chain { color: #9fc3c9; }
+.armor-plate { color: #e2e2e2; }
+
 /* Modifiers */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.6rem; }
 .duo .card { margin: 0; }
@@ -170,6 +191,15 @@
 @media (max-width: 760px) {
   .duo { grid-template-columns: 1fr; }
   .chart--big { min-height: 300px; }
+}
+@media (max-width: 760px) {   /* the name stays while the values scroll */
+  .gtable--items { min-width: 760px; }
+  .gtable--jewelry { min-width: 0; }
+  .gtable--items thead th:first-child { width: 50px; }
+  .gtable--items thead th:nth-child(2) { width: 130px; }
+  .gtable--items thead th.r { width: 78px; }
+  .gtable--items th:nth-child(2) { position: sticky; left: 0; z-index: 1; background: var(--chart-surface); }
+  .item-icon img { width: 40px; height: 40px; }
 }
 @media (max-width: 520px) {
   .stat-grid { grid-template-columns: minmax(0, 1fr); }   /* minmax: a drawn chart must not hold the column open */

@@ -511,6 +511,48 @@
     }
   }
 
+  // ---- Every item ----------------------------------------------------------------------------------------------------------
+  const SLOTS = [['Weapons', ['Melee weapon', 'Shield', 'Spellbook']], ['Head', ['Head']], ['Chest', ['Chest']], ['Legs', ['Legs']],
+    ['Hands', ['Hands']], ['Feet', ['Feet']], ['Rings', ['Ring']], ['Amulets', ['Amulet']]];
+  function buildItems() {
+    const host = $('#item-groups');
+    for (const [title, slots] of SLOTS) {
+      const list = D.gear.filter((i) => slots.includes(i.slot)), weapons = title === 'Weapons', jewelry = !list[0].values.length;
+      if (!weapons && !jewelry) list.sort((a, b) => ARMOR.indexOf(a.type.toLowerCase()) - ARMOR.indexOf(b.type.toLowerCase()) || a.name.localeCompare(b.name));
+      const card = h('div', 'card frame card--table', null, host);
+      h('span', 'count', String(list.length), h('h2', 'card__title', title + ' ', card));
+      const table = h('table', 'gtable gtable--items' + (jewelry ? ' gtable--jewelry' : ''), null, h('div', 'scroll', null, card));
+      const head = h('tr', null, null, h('thead', null, null, table)), tb = h('tbody', null, null, table);
+      const col = (text, cls) => { const th = h('th', cls, text, head); th.scope = 'col'; return th; };
+      col('Icon');
+      col('Item');
+      if (!jewelry) {
+        col('Type');
+        for (const r of [...RARITIES, 'Legendary']) col(r, 'r').style.color = cssVar('--rarity-' + r.toLowerCase());
+      }
+      col('Implicit');
+      for (const i of list) {
+        const tr = h('tr', null, null, tb), img = h('img', null, null, h('td', 'item-icon', null, tr));
+        img.loading = 'lazy';
+        img.width = img.height = 64;
+        img.alt = '';
+        img.src = 'assets/img/items/' + i.id + '.webp';
+        const name = h('th', null, i.name, tr);
+        name.scope = 'row';
+        const sub = [i.hands, i.classes.join(', ')].filter(Boolean).join(' \u00b7 ');
+        if (sub) h('span', 'item-sub', sub, name);
+        if (!jewelry) {
+          h('td', weapons ? null : 'armor-' + i.type.toLowerCase(), i.type, tr);
+          i.values.forEach((v) => {
+            const td = h('td', 'r', v.replace('-', '\u2013'), tr);
+            if (weapons) h('span', 'item-sub', i.what, td);
+          });
+        }
+        h('td', 'item-implicit', i.implicit.replace('-', '\u2013'), tr);
+      }
+    }
+  }
+
   // ---- Start ---------------------------------------------------------------------------------------------------------------
   function bindText() {
     const date = new Date(D.updated + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -521,7 +563,7 @@
     $$('[data-ex-rating]').forEach((el) => { const e = ex[el.dataset.exRating]; if (e) el.textContent = f0(e.rating); });
   }
 
-  // Stats, Modifiers, Sims: the hash picks the tab (ARIA tabs: arrows move between them).
+  // Stats, Items, Modifiers, Sims: the hash picks the tab (ARIA tabs: arrows move between them).
   function tabs() {
     const list = $$('[role="tab"]'), id = (t) => t.getAttribute('aria-controls');
     const show = (want, focus) => {
@@ -557,6 +599,7 @@
     const chase = $('#chase-chart'), rand = $('#random-chart');
     draws.set(chase, () => drawChase(chase));
     draws.set(rand, () => drawRandom(rand));
+    buildItems();
     buildMods();
     renderMods();
     const ts = $('#type-select');

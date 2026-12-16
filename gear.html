@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gear &amp; Stats · Emberfrost</title>
-  <meta name="description" content="Emberfrost stat curves, item modifiers and their tiers.">
+  <meta name="description" content="Emberfrost items, stat curves, item modifiers and their tiers.">
   <meta name="theme-color" content="#120e0b">
   <link rel="icon" href="assets/img/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Emberfrost: Gear &amp; Stats">
-  <meta property="og:description" content="Stat curves, item modifiers and their tiers.">
+  <meta property="og:description" content="Items, stat curves, item modifiers and their tiers.">
   <meta property="og:image" content="https://emberfrost.studio/assets/img/hero.jpg">
   <meta property="og:url" content="https://emberfrost.studio/gear.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,9 +33,10 @@
   <main id="main" class="gear">
     <section class="gear-hero">
       <h1 class="gear-hero__title">Gear &amp; Stats</h1>
-      <p class="gear-hero__note">Development build <span data-bind="version">&#8212;</span>. Gear is not in matches yet; numbers will change.</p>
+      <p class="gear-hero__note">Development build <span data-bind="version">&#8212;</span>. Numbers will change.</p>
       <div class="tabs" role="tablist" aria-label="Gear and stats">
         <a class="tab" role="tab" id="tab-stats" href="#stats" aria-controls="stats" aria-selected="true">Stats</a>
+        <a class="tab" role="tab" id="tab-items" href="#items" aria-controls="items" aria-selected="false" tabindex="-1">Items</a>
         <a class="tab" role="tab" id="tab-modifiers" href="#modifiers" aria-controls="modifiers" aria-selected="false" tabindex="-1">Modifiers</a>
         <a class="tab" role="tab" id="tab-sims" href="#sims" aria-controls="sims" aria-selected="false" tabindex="-1">Sims</a>
       </div>
@@ -62,6 +63,13 @@
         <li><span class="key key--dot"></span>Base</li>
       </ul>
       <div id="stat-groups"></div>
+    </section>
+
+    <!-- Items -->
+    <section class="panel" id="items" role="tabpanel" aria-labelledby="tab-items" hidden>
+      <p class="fine items-note">The implicit rolls in its range and does not grow with rarity. No class listed: any class can use it.
+        Rings and amulets have no base stats and are never Common.</p>
+      <div id="item-groups"></div>
     </section>
 
     <!-- Modifiers -->
