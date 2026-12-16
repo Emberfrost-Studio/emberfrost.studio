@@ -33,7 +33,6 @@
   <main id="main" class="gear">
     <section class="gear-hero">
       <h1 class="gear-hero__title">Gear &amp; Stats</h1>
-      <p class="gear-hero__note">Development build <span data-bind="version">&#8212;</span>. Numbers will change.</p>
       <div class="tabs" role="tablist" aria-label="Gear and stats">
         <a class="tab" role="tab" id="tab-stats" href="#stats" aria-controls="stats" aria-selected="true">Stats</a>
         <a class="tab" role="tab" id="tab-items" href="#items" aria-controls="items" aria-selected="false" tabindex="-1">Items</a>
@@ -48,15 +47,9 @@
     <section class="panel" id="stats" role="tabpanel" aria-labelledby="tab-stats">
       <div class="card frame" id="curve-card">
         <h2 class="card__title">Defense curve</h2>
-        <p class="card__sub">Armor and every resistance are ratings. <b data-ex-rating="cap">&#8212;</b> = <b data-ex="cap">&#8212;</b> less
-          damage (cap). Below 0: 1% more damage per point.</p>
         <div class="chart chart--big" id="curve-chart" tabindex="0" role="img"
           aria-label="The defense curve: damage taken drops steeply for the first hundred rating points, then flattens, reaching 90% less at a rating of 500. Below zero, each point is 1% more damage."></div>
         <div class="scroll"><table class="gtable gtable--curve" id="curve-table"><tbody></tbody></table></div>
-        <ul class="facts">
-          <li>Physical and Magic Reduction count first, at face value.</li>
-          <li>Magic Resistance + an element's resistance = one rating against that element.</li>
-        </ul>
       </div>
 
       <ul class="legend">
@@ -67,8 +60,6 @@
 
     <!-- Items -->
     <section class="panel" id="items" role="tabpanel" aria-labelledby="tab-items" hidden>
-      <p class="fine items-note">The implicit rolls in its range and does not grow with rarity. No class listed: any class can use it.
-        Rings and amulets have no base stats and are never Common.</p>
       <div id="item-groups"></div>
     </section>
 
@@ -81,12 +72,9 @@
             <thead><tr><th scope="col">Rarity</th><th scope="col">Max Modifiers</th><th scope="col">Generates With</th></tr></thead>
             <tbody></tbody>
           </table>
-          <p class="card__foot">Prefixes: offense and utility. Suffixes: defense. Every base also has one implicit. Rings and amulets:
-            Magic and up; their first prefix and suffix are class stats (coming later).</p>
         </div>
         <div class="card frame" id="tiers-card">
           <h2 class="card__title">Tier odds</h2>
-          <p class="card__sub">Tier 1 is the best. Flat regen has 3 tiers, each two of these combined.</p>
           <p class="tier-label">Magic, Rare and Epic</p>
           <div class="segbar" id="tier-bar" role="img" aria-label="Tier odds, tier 6 to tier 1"></div>
           <ul class="legend" id="tier-legend"></ul>
@@ -111,7 +99,6 @@
         <h2 class="card__title">Suffixes</h2>
         <div class="scroll"><table class="gtable gtable--mods" id="mods-suffix"><thead></thead><tbody></tbody></table></div>
       </div>
-      <p class="fine">Chance: odds of each roll. For now every modifier can roll on every item. No modifier rolls twice on one item.</p>
     </section>
 
     <!-- Sims -->

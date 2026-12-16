@@ -556,11 +556,8 @@
   // ---- Start ---------------------------------------------------------------------------------------------------------------
   function bindText() {
     const date = new Date(D.updated + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-    const bind = { version: D.version, updated: date, sets: f0(D.sets), trials: f0(D.trials) };
+    const bind = { updated: date, sets: f0(D.sets), trials: f0(D.trials) };
     $$('[data-bind]').forEach((el) => { el.textContent = bind[el.dataset.bind]; });
-    const ex = Object.fromEntries(D.examples.map((e) => [e.id, e]));
-    $$('[data-ex]').forEach((el) => { const e = ex[el.dataset.ex]; if (e) el.textContent = pct(e.reduction); });
-    $$('[data-ex-rating]').forEach((el) => { const e = ex[el.dataset.exRating]; if (e) el.textContent = f0(e.rating); });
   }
 
   // Stats, Items, Modifiers, Sims: the hash picks the tab (ARIA tabs: arrows move between them).
