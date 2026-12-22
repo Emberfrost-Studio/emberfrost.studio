@@ -176,15 +176,15 @@
     'stat.health_regen': 'Per second, after 5 s without damage. +20% and +0.3/s = 1.5/s.',
     'stat.mana_regen': 'Per second. +20% and +0.3/s = 1.5/s.',
     'stat.move_speed': '300 = 2.5 m/s.',
-    'stat.action_speed': 'Starts at 0. Swings, blocks, recovery. 25 = 80% time. Caps at 200. Debuffs go below 0: -50 = twice the time.',
-    'stat.cast_speed': 'Starts at 0. 25 = 80% cast time. Caps at 200. Debuffs go below 0: -50 = twice the time.',
-    'stat.cooldown_speed': 'Starts at 0. Locked in when a cooldown starts. 25 = 80% length. Caps at 200. Debuffs go below 0.',
+    'stat.action_speed': 'Starts at 0. Swings, blocks, recovery. 25 = 83% time. Debuffs go below 0: -50 = twice the time.',
+    'stat.cast_speed': 'Starts at 0. 25 = 83% cast time. Debuffs go below 0: -50 = twice the time.',
+    'stat.cooldown_speed': 'Starts at 0. Locked in when a cooldown starts. 25 = 83% length. Debuffs go below 0.',
     'stat.physical_power': 'Starts at 0. 10 = +10% weapon damage. 1% a point to \u00d71.5 (50), then less and less: \u00d72.5 at 300, about \u00d72.6 at most. Debuffs go below 0: -50 = \u00d70.5, -100 = no damage.',
     'stat.armor': 'Rating vs physical damage.',
-    'stat.physical_reduction': 'Counts before Armor.',
+    'stat.physical_reduction': 'Adds on top of Armor.',
     'stat.spell_power': 'Starts at 0. 10 = +10% spell damage, heals, shields. Adds to each element\'s power, then the same curve as Physical Power.',
     'stat.magic_resistance': 'Rating vs every element. Adds to each element\u2019s resistance.',
-    'stat.magic_reduction': 'Counts before resistances.',
+    'stat.magic_reduction': 'Adds on top of resistances.',
   };
   const yFmtOf = (k) => (k === 'ps' || k === 'ms' ? (v) => f1(v) : k === 'times' ? (v) => '×' + f1(v)
     : k === 'time' || k === 'rating' || k === 'pct' ? (v) => f0(v) + '%' : (v) => f0(v));
@@ -548,7 +548,7 @@
             if (weapons) h('span', 'item-sub', i.what, td);
           });
         }
-        h('td', 'item-implicit', i.implicit.replace('-', '\u2013'), tr);
+        h('td', 'item-implicit', i.implicit.replace(/-/g, '\u2013'), tr);
       }
     }
   }
