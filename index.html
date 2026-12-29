@@ -15,106 +15,81 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="head.css">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav">
-    <a class="nav__brand" href="#top" aria-label="Emberfrost home"><img src="assets/img/logo.webp" alt="Emberfrost" width="140" height="28"></a>
-    <a class="nav__link" href="gear.html">Gear<span class="nav__more"> &amp; Stats</span></a>
-    <a class="btn btn--sm nav__access" href="https://discord.gg/MsHTZRrxbF" rel="noopener">Request Alpha Access</a>
-    <a class="btn btn--gold btn--sm" href="#download">Play the Alpha</a>
+  <header class="head">
+    <a class="head__logo" href="#top" aria-label="Emberfrost home"><img src="assets/img/logo.webp" alt="Emberfrost" width="140" height="28"></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#top" data-to="top" class="on">Home</a><a href="#classes" data-to="classes">Classes</a><a href="gear.html">Gear &amp; Stats</a><a href="#community" data-to="community">Community</a>
+    </nav>
+    <div class="head__right">
+      <a class="plate plate--sm" href="https://discord.gg/pT3fYn2jDq" rel="noopener">Discord</a>
+      <a class="plate plate--sm plate--on" href="#download">Play</a>
+    </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero__inner">
-        <img class="hero__logo" src="assets/img/logo-glow.webp" alt="Emberfrost" width="1640" height="520">
+      <canvas class="embers" aria-hidden="true"></canvas>
+      <div class="hero__in">
+        <h1 class="hero__logo"><video src="assets/menu/logo.mp4" muted playsinline autoplay preload="auto" aria-label="Emberfrost"></video></h1>
         <p class="hero__tag">A first-person, class-based PvP arena. Medieval fantasy combat, up to 8v8.</p>
-        <div class="hero__cta">
-          <a class="btn btn--gold" href="https://patch.emberfrost.studio/download/EmberfrostLauncher.exe">Download the Launcher</a>
-          <a class="btn" href="#trailer">Watch the Trailer</a>
-        </div>
-        <a class="hero__access" href="https://discord.gg/MsHTZRrxbF" rel="noopener">Request Alpha Access</a>
+        <a class="play" href="#download">Play the Alpha</a>
+        <div class="pair"><a class="plate" href="#trailer">Watch the Trailer</a><a class="plate" href="https://discord.gg/pT3fYn2jDq" rel="noopener">Discord</a></div>
         <p class="hero__note">Free alpha &middot; Windows PC</p>
       </div>
     </section>
 
-    <section class="section" id="trailer">
-      <h2 class="title">Trailer</h2>
-      <div class="video frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/3nFozmtrXJw?rel=0" title="Emberfrost trailer" loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
+    <section class="wrap" id="trailer">
+      <div class="win win--video"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3nFozmtrXJw?rel=0" title="Emberfrost trailer" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
     </section>
 
-    <section class="section" id="classes">
-      <h2 class="title">Classes</h2>
-      <div class="grid grid--4">
-        <article class="class frame" style="--c: var(--class-warrior)">
-          <img src="assets/img/warrior.webp" alt="Warrior" loading="lazy" width="600" height="1200">
-          <div class="class__text"><h3>Warrior</h3><p>The iron spine of every war band. Trusts steel and sweat over sorcery, and settles every fight up close.</p></div>
-        </article>
-        <article class="class frame" style="--c: var(--class-paladin)">
-          <img src="assets/img/paladin.webp" alt="Paladin" loading="lazy" width="600" height="1200">
-          <div class="class__text"><h3>Paladin</h3><p>An oath-sworn knight carrying a light older than kingdoms: a shield for allies and a sword for everyone else.</p></div>
-        </article>
-        <article class="class frame" style="--c: var(--class-wizard)">
-          <img src="assets/img/wizard.webp" alt="Wizard" loading="lazy" width="600" height="1200">
-          <div class="class__text"><h3>Wizard</h3><p>Bends the raw forces of the world. In the right hands, the fight ends before the enemy ever arrives.</p></div>
-        </article>
-        <article class="class frame" style="--c: var(--class-cultist)">
-          <img src="assets/img/cultist.webp" alt="Cultist" loading="lazy" width="600" height="1200">
-          <div class="class__text"><h3>Cultist</h3><p>Bargained with the void beneath the world. Drains life and mana, and grows hungrier the longer a fight drags on.</p></div>
-        </article>
+    <section class="camp" id="classes" aria-label="Classes">
+      <div class="stage">
+        <div class="cam"><div class="zoom">
+          <video class="on" id="idle" poster="assets/menu/idle.jpg" muted playsinline loop preload="auto"></video>
+          <video id="act" muted playsinline preload="auto"></video>
+          <div class="feet"></div>
+        </div></div>
+        <div class="shade"></div>
+        <div class="title" aria-live="polite"></div>
       </div>
+      <article class="win lore" hidden>
+        <h2></h2><p class="lore__sum"></p>
+        <div class="lore__text" tabindex="0"></div>
+        <h3>Strengths</h3><ul class="good"></ul>
+        <a class="plate plate--on" href="#download">Play the Alpha</a>
+      </article>
+      <div class="pick" role="group" aria-label="Pick a class"></div>
     </section>
 
-    <section class="section" id="download">
-      <h2 class="title">Play the Alpha</h2>
-      <div class="download frame">
-        <ol class="steps">
+    <section class="wrap" id="download">
+      <div class="win dl">
+        <h2>Play the Alpha</h2>
+        <ol>
           <li><strong>Download the launcher</strong> and put it anywhere you like. No installer, no admin rights.</li>
           <li><strong>Run it.</strong> Windows may warn about an unknown publisher: choose <em>More info</em>, then <em>Run anyway</em>.</li>
           <li><strong>Press Install.</strong> The launcher downloads the game, keeps it patched and starts it.</li>
         </ol>
-        <div class="download__cta">
-          <a class="btn btn--gold" href="https://patch.emberfrost.studio/download/EmberfrostLauncher.exe">Download the Launcher</a>
-          <p class="muted">EmberfrostLauncher.exe, Windows 10 / 11, 64-bit. Questions and bug reports on <a href="https://discord.gg/pT3fYn2jDq">Discord</a>.</p>
-        </div>
+        <a class="play play--dl" href="https://patch.emberfrost.studio/download/EmberfrostLauncher.exe">Download</a>
+        <p class="dl__small">EmberfrostLauncher.exe, Windows 10 / 11, 64-bit</p>
       </div>
     </section>
 
-    <section class="section" id="community">
-      <h2 class="title">Community</h2>
-      <div class="grid grid--3">
-        <a class="social frame" href="https://discord.gg/pT3fYn2jDq" rel="noopener">
-          <img src="assets/brand/Discord-Symbol-Blurple.svg" alt="" width="56" height="42">
-          <span><strong>Discord</strong><small>Playtests, patch notes and the team</small></span>
-        </a>
-        <a class="social frame" href="https://www.youtube.com/@EmberFrostGame" rel="noopener">
-          <img src="assets/brand/yt_icon_red_digital.png" alt="" width="56" height="40">
-          <span><strong>YouTube</strong><small>Trailers and dev videos</small></span>
-        </a>
-        <a class="social frame" href="https://www.twitch.tv/directory/category/emberfrost" rel="noopener">
-          <img src="assets/brand/glitch_flat_purple.svg" alt="" width="40" height="47">
-          <span><strong>Twitch</strong><small>Watch Emberfrost live</small></span>
-        </a>
+    <section class="wrap" id="community">
+      <h2 class="h">Community</h2>
+      <div class="three">
+        <a class="win soc" href="https://discord.gg/pT3fYn2jDq" rel="noopener"><img src="assets/brand/Discord-Symbol-Blurple.svg" alt="" width="52"><span>Discord<small>Playtests, patch notes and the team</small></span></a>
+        <a class="win soc" href="https://www.youtube.com/@EmberFrostGame" rel="noopener"><img src="assets/brand/yt_icon_red_digital.png" alt="" width="52"><span>YouTube<small>Trailers and dev videos</small></span></a>
+        <a class="win soc" href="https://www.twitch.tv/directory/category/emberfrost" rel="noopener"><img src="assets/brand/glitch_flat_purple.svg" alt="" width="40"><span>Twitch<small>Watch Emberfrost live</small></span></a>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="footer__links">
-      <a href="https://discord.gg/pT3fYn2jDq" aria-label="Discord"><img src="assets/brand/Discord-Symbol-White.svg" alt="" width="26" height="20"></a>
-      <a href="https://www.youtube.com/@EmberFrostGame" aria-label="YouTube"><img src="assets/brand/yt_icon_white_digital.png" alt="" width="26" height="22"></a>
-      <a href="https://www.twitch.tv/directory/category/emberfrost" aria-label="Twitch"><img src="assets/brand/glitch_flat_white.svg" alt="" width="20" height="23"></a>
-    </div>
-    <p class="footer__nav"><a href="gear.html">Gear &amp; Stats</a></p>
-    <p>&copy; 2026 Emberfrost Studio. Discord, YouTube and Twitch logos are trademarks of their owners.</p>
-  </footer>
+  <footer>&copy; 2026 Emberfrost Studio. Discord, YouTube and Twitch logos are trademarks of their owners.</footer>
+  <script src="classes.js"></script><script src="home.js"></script>
 </body>
 </html>

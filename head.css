@@ -1,0 +1,30 @@
+/* The header and small buttons of every page, in the look of the game's menu: art from the game's UI/Images/Frames, drawn at 2x. */
+@font-face { font-family: Goudy; src: url(assets/menu/GoudyBookletter1911.otf); font-display: swap; }
+:root { --head: 72px; --ember: rgb(255, 167, 98); }
+/* Header: the menu's stone strip with joined bronze tabs */
+.head { position: sticky; top: 0; z-index: 20; height: var(--head); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 0 28px;
+  background: url(assets/menu/strip.webp) center / 100% 100%; box-shadow: 0 6px 20px rgba(0, 0, 0, .6); }
+.head__logo img { height: 30px; width: auto; }
+.head__right { display: flex; gap: 10px; justify-content: flex-end; }
+.menu { position: relative; display: flex; }
+.menu::before { content: ""; position: absolute; inset: -8px; border: 24px solid transparent; border-image: url(assets/menu/s_grid.png) 48 / 24px; pointer-events: none; }
+.menu a { position: relative; padding: 0 26px; font: 21px/42px Goudy, Georgia, serif; color: rgb(176, 160, 136); text-decoration: none; white-space: nowrap; text-shadow: 0 2px 2px #000; border: 1px solid transparent; border-image: url(assets/menu/s_btn.png) 20 fill / 10px; transition: color .14s; }
+.menu a:hover { color: rgb(255, 232, 176); border-image-source: url(assets/menu/s_btn_hover.png); }
+.menu a.on { color: rgb(255, 226, 160); border-image-source: url(assets/menu/s_btn_on.png); }
+.menu a.on::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--ember); box-shadow: 0 0 4px rgba(255, 110, 40, .6), inset 0 0 6px rgba(255, 110, 40, .45); }
+
+/* Buttons */
+.plate { display: inline-block; padding: 0 26px; font: 22px/50px Goudy, Georgia, serif; text-align: center; color: rgb(222, 206, 176); text-decoration: none; text-shadow: 0 2px 2px #000; white-space: nowrap; cursor: pointer;
+  background: none; border: 1px solid transparent; border-image: url(assets/menu/s_btn.png) 20 fill / 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); transition: color .14s; }
+.plate:hover { color: rgb(255, 232, 176); border-image-source: url(assets/menu/s_btn_hover.png); }
+.plate--on { color: rgb(255, 232, 176); border-image-source: url(assets/menu/s_btn_on.png); outline: 1px solid var(--ember); outline-offset: -1px; box-shadow: 0 0 7px rgba(255, 110, 40, .45); }
+.plate--on:hover { color: #fff6d6; border-image-source: url(assets/menu/s_btn_on.png); box-shadow: 0 0 16px rgba(255, 110, 40, .7); }
+.plate--sm { font-size: 18px; line-height: 38px; padding: 0 18px; }
+
+@media (max-width: 1180px) { .menu a { padding: 0 16px; font-size: 18px; } }
+@media (max-width: 860px) {
+  :root { --head: 112px; }
+  .head { grid-template: 56px 48px / 1fr auto; gap: 0 10px; padding: 0 14px; } .head__logo img { height: 26px; }
+  .menu { grid-area: 2 / 1 / 3 / 3; justify-self: center; width: 100%; align-self: start; } .menu::before { display: none; } .menu a { flex: 1 1 auto; padding: 0 4px; font-size: 16px; line-height: 38px; text-align: center; }
+}
+@media print { .head { display: none; } }

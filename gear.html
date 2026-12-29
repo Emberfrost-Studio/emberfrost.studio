@@ -18,16 +18,21 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="gear.css">
+  <link rel="stylesheet" href="head.css">
   <script src="gear.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav">
-    <a class="nav__brand" href="index.html" aria-label="Emberfrost home"><img src="assets/img/logo.webp" alt="Emberfrost" width="140" height="28"></a>
-    <a class="nav__link" href="gear.html" aria-current="page">Gear<span class="nav__more"> &amp; Stats</span></a>
-    <a class="btn btn--sm nav__access" href="https://discord.gg/MsHTZRrxbF" rel="noopener">Request Alpha Access</a>
-    <a class="btn btn--gold btn--sm" href="index.html#download">Play the Alpha</a>
+  <header class="head">
+    <a class="head__logo" href="index.html" aria-label="Emberfrost home"><img src="assets/img/logo.webp" alt="Emberfrost" width="140" height="28"></a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html">Home</a><a href="index.html#classes">Classes</a><a href="gear.html" class="on" aria-current="page">Gear &amp; Stats</a><a href="index.html#community">Community</a>
+    </nav>
+    <div class="head__right">
+      <a class="plate plate--sm" href="https://discord.gg/pT3fYn2jDq" rel="noopener">Discord</a>
+      <a class="plate plate--sm plate--on" href="index.html#download">Play</a>
+    </div>
   </header>
 
   <main id="main" class="gear">

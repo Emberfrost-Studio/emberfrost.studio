@@ -2,18 +2,21 @@
 
 The studio website for Emberfrost. Plain HTML and CSS, served by GitHub Pages from `main` (root). No build step.
 
-- `index.html`, `styles.css`: the home page. Colours are the game's UI tokens (`EmberfrostTheme.uss`).
+- `index.html`, `home.css`, `home.js`: the home page, in the look of the game's menu. `classes.js`: the class texts (the owner's wording).
+- `head.css`: the header and small buttons, shared by both pages. `styles.css`: the older look, now only used by `gear.html`.
+- `assets/menu`: frame art from the game, the logo film, and the campfire films (`idle`, `act_<class>`; `_s` = the phone size).
+  `LOOP` in `home.js` is the second at which each film's idle loop begins: update it with a new film.
 - `gear.html`, `gear.css`, `gear.js`: Gear & Stats (tabs Stats, Items, Modifiers, Sims). Its numbers, `assets/data/gear.json`, come from
   the game repo's `WorkingFiles/Scripts/Items/sim_gear.py` (about 2.5 min): rerun it after an item table changes (`--no-sims`: only
   the items, stat ranges and modifier tables, in a second; the Sims tab keeps the last full run's numbers and date). The words are in
   `gear.html` and `gear.js`.
 - `assets/img/items`: the Items tab's icons, written by the same script (needs Pillow).
-- `assets/img`: logo, main menu background (hero), class card art, favicon.
+- `assets/img`: logo, main menu background (hero), old class card art (unused), favicon.
 - `assets/brand`: the official Discord, YouTube and Twitch icons, unmodified, from their brand kits
   (discord.com/branding, brand.youtube, brand.twitch.com).
 - `CNAME`: the custom domain. `.nojekyll`: serve files as they are.
 
-Preview locally: `python -m http.server 8765` in this folder, then open http://127.0.0.1:8765.
+Preview locally: `python -m http.server 8765` in this folder, then open http://127.0.0.1:8765. That server can't jump inside a film, so the class loops may restart.
 
 ## The launcher download
 
