@@ -411,7 +411,7 @@
     for (const [name, fmt] of [['Rating', f0], ['Less damage', (r) => pct(at(r))]]) {
       const tr = h('tr', null, null, tb);
       h('th', null, name, tr).scope = 'row';
-      for (const r of [25, 50, 100, 150, 200, 300, 400, 500]) h('td', 'r', fmt(r), tr);
+      for (const r of [25, 50, 100, 150, 200, 300, 400, 500, 600, D.at_cap]) h('td', 'r', fmt(r), tr);
     }
   }
 
@@ -453,7 +453,7 @@
   // ---- Prefixes and suffixes ---------------------------------------------------------------------------------------------
   function buildMods() {
     const lt = $('#layouts-table tbody');
-    for (const r of [...RARITIES, 'Legendary']) {
+    for (const r of ['Junk', ...RARITIES, 'Legendary']) {
       const tr = h('tr', null, null, lt), th = h('th', null, null, tr);
       th.scope = 'row';
       h('span', 'rarity-dot', null, th).style.background = cssVar('--rarity-' + r.toLowerCase());

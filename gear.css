@@ -3,6 +3,7 @@
 :root {
   --dmg-physical: #de6b4f;
   --dmg-magic: #8a84e4;
+  --rarity-junk: rgb(136, 136, 136);
   --rarity-common: rgb(216, 210, 198);
   --rarity-magic: rgb(30, 255, 0);
   --rarity-rare: rgb(60, 150, 255);
