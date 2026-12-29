@@ -62,6 +62,9 @@ addEventListener("scroll", follow, { passive: true }); addEventListener("resize"
 const from = tabs.find(t => location.hash === "#" + t.dataset.to);                   // arrived from another page's tab
 if (from) { held = true; mark(from); } else follow();
 
+// the trailer starts at half volume (YouTube's player script calls this once it has loaded)
+function onYouTubeIframeAPIReady() { new YT.Player("yt", { events: { onReady: e => { e.target.setVolume(50); } } }); }
+
 // logo: burns once, then stays
 const logo = $(".hero__logo video");
 if (still) logo.addEventListener("loadeddata", () => { logo.pause(); logo.currentTime = 7.9; });
