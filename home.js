@@ -3,7 +3,9 @@ const $ = s => document.querySelector(s), still = matchMedia("(prefers-reduced-m
 const camp = $(".camp"), zoom = $(".zoom"), idle = $("#idle"), act = $("#act"), lore = $(".lore"), title = $(".title");
 const LOOP = { warrior: 8.7333, cultist: 9, wizard: 10.2, paladin: 10.6 };          // where each film's idle loop begins
 const STAND = { warrior: 16.8, cultist: 35, wizard: 64, paladin: 82.5 };            // before anyone steps up, % of the picture
-const small = innerWidth <= 860 ? "_s" : ""; idle.src = `assets/menu/idle${small}.mp4`;   // phones get the 1280-pixel films
+const small = innerWidth <= 860 ? "_s" : "";                                        // phones get the 1280-pixel films
+const film = () => idle.getAttribute("src") || (idle.src = `assets/menu/idle${small}.mp4`);   // the campfire film loads only when scrolled near
+new IntersectionObserver(([e]) => { if (e.isIntersecting) film(); }, { rootMargin: "50% 0px" }).observe(camp);
 let now = null;
 
 const say = id => { const c = CLASSES[id]; title.style.setProperty("--c", c ? `var(--${id})` : ""); title.innerHTML = c ? `<b>${c.name}</b><span>${c.summary}</span>` : "<b>Choose your class</b>"; };
@@ -46,7 +48,7 @@ function pick(id) {
 addEventListener("resize", aim);
 camp.addEventListener("keydown", e => { if (e.key === "Escape") pick(null); });
 say(null);
-new IntersectionObserver(([e]) => { const v = now ? act : idle; e.isIntersecting && !still ? v.play().catch(() => {}) : v.pause(); }).observe(camp);     // no film runs out of sight
+new IntersectionObserver(([e]) => { if (e.isIntersecting) film(); const v = now ? act : idle; e.isIntersecting && !still ? v.play().catch(() => {}) : v.pause(); }).observe(camp);     // no film runs out of sight
 
 // header tabs: the last section reached stays selected; a clicked tab stays until the visitor scrolls on their own
 const tabs = [...document.querySelectorAll(".menu a[data-to]")], mark = t => tabs.forEach(x => x.classList.toggle("on", x === t));
